@@ -1,0 +1,537 @@
+/* Dark & Minimalist CSS para stock.html */
+:root {
+  --text: rgb(225, 233, 242);
+  --background: rgb(10, 19, 28);
+  --primary: rgb(143, 185, 226);
+  --secondary: rgb(24, 77, 129);
+  --accent: rgb(60, 146, 231);
+  --card: hsl(210, 59%, 72%, 5%);
+  --accent_selected: rgb(100, 146, 231);
+}
+
+#header_auth {
+  border-bottom: 2px solid var(--card);
+}
+
+/* Barra superior con los anclados */
+#pinned-bar {
+  display: none; /* se muestra solo si hay anclados */
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+
+/* Si hay, se vuelve flex */
+#pinned-bar.show {
+  display: flex;
+}
+
+/* “Chips” de cubiertas ancladas */
+.pin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(2px);
+  font-size: 0.9rem;
+}
+
+.pin-desc {
+  overflow-wrap: break-word;
+}
+.pin-chip .pin-code {
+  font-weight: 600;
+}
+.pin-chip .pin-desc {
+  opacity: 0.85;
+}
+.pin-chip .pin-price {
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Botón para quitar del anclado */
+.pin-chip .remove {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 2px;
+  opacity: 0.7;
+}
+.pin-chip .remove:hover {
+  opacity: 1;
+}
+
+/* Botón ⚓ en la tabla */
+.anchor-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.8;
+  /* position: absolute; */
+}
+.anchor-btn:hover {
+  opacity: 1;
+}
+.anchor-btn.active {
+  transform: scale(1.05);
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+html.auth-pending body {
+  display: none;
+}
+
+.lupita_searchbar {
+  position: absolute;
+  transform: translate();
+}
+
+/* Mini alerta de copiado */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--accent);
+  /* éxito */
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 9999;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#header_auth button {
+  background-color: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  color: #3c92e7 !important;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+#header_auth button:hover,
+button:active {
+  opacity: 0.5;
+  transition: 100ms;
+}
+
+body {
+  background-color: var(--background) !important;
+}
+
+.buscador {
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #16245a !important;
+  border: 1px solid var(--accent_selected);
+  color: var(--fg-color);
+}
+
+.lupita {
+  width: 40px;
+  position: absolute;
+  transform: translate(-8px, -54px);
+  z-index: 99999;
+}
+.controls_buscador {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  align-items: center;
+  gap: 4px;
+}
+
+.lupita {
+  height: fit-content;
+  margin-left: 4px;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0.8rem;
+  border-radius: 12px;
+}
+
+body {
+  margin: 0;
+
+  background-color: var(--bg-color);
+  color: var(--fg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-color);
+}
+
+p {
+  font-size: 0.9rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1a1a1a;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+}
+
+th {
+  background-color: #1f1f1f;
+  text-align: left;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #1b1b1b;
+}
+
+tbody tr:hover {
+  background-color: var(--hover-color);
+}
+
+#lastUpdate {
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+/* Estilos de enlaces y botones si es necesario */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Estilo para la barra buscadora */
+#buscador {
+  width: 100%;
+  padding: 12px 40px;
+  background-color: #161616;
+  border: 1.5px solid none;
+  color: var(--fg-color);
+  border-radius: 8px;
+  margin: 0 auto 18px auto;
+  font-size: 1em;
+}
+
+#buscador:focus {
+  outline: none;
+  outline: 2px solid rgb(60, 146, 231);
+}
+
+/* Contenedor de los controles (filtros y buscador juntos) */
+.controles_buscador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: none;
+  padding: 0;
+}
+
+/* Botones de filtro */
+.filtro-btn {
+  background-color: var(--secondary);
+  color: var(--text) !important;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.98em;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s, color 0.2s;
+  font-weight: 500;
+  outline: none;
+}
+
+.filtro-btn:hover,
+.filtro-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.lupita {
+  display: flex;
+  align-items: center;
+  margin-left: 0.5em;
+  font-size: 1.15em;
+  color: #757575;
+}
+
+.copy-btn {
+  background-color: transparent;
+  border: none !important;
+}
+
+.copy-btn:hover,
+.copy-btn:active {
+  transition: 100ms;
+  opacity: 0.9;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--accent);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+  z-index: 9999 !important;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+th,
+td {
+  padding: 16px 8px;
+  border: 1px solid var var(--secondary);
+  background-color: #16245a;
+}
+
+.titulos tr {
+  border: 1px solid rgb(24, 77, 129);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--secondary);
+  border: 0.5px solid var(--secondary);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #16245a !important;
+}
+tbody tr:nth-child(odd) {
+  background-color: #16245a !important;
+}
+
+tbody tr:hover {
+  background-color: #16245a !important;
+}
+
+/* Responsive para filtros */
+@media (max-width: 600px) {
+  .container {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .controles_buscador {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    max-width: fit-content;
+  }
+
+  .buscador {
+    max-width: 100%;
+  }
+
+  .stock-select {
+    background: #161616;
+    color: var(--fg-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 1em;
+    margin-right: 8px;
+    transition: border 0.18s;
+  }
+
+  .stock-select:focus {
+    outline: none;
+    border-color: var(--border-color);
+  }
+
+  .controles_buscador label {
+    margin-right: 3px;
+    font-size: 0.99em;
+    letter-spacing: 0.3px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+}
+.descycode {
+  display: flex;
+  flex-direction: column;
+}
+/* ========================================================= */
+/* === Feedback de fila copiable (override final con TU paleta) === */
+/* Pegar desde acá hacia abajo, mantiene tus colores/variables */
+#stock-table tbody tr:hover {
+  /* neutraliza el hover genérico amarillo dentro de tu tabla de stock */
+  background-color: inherit;
+}
+
+/* Base para filas copiables */
+#stock-table tbody tr.copy-row {
+  cursor: copy;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease,
+    transform 0.08s ease;
+  outline: none; /* manejamos el foco con :focus-visible */
+}
+
+/* Hover suave usando tu capa translúcida */
+#stock-table tbody tr.copy-row:hover {
+  background-color: var(--card);
+}
+
+/* “Press” mínimo al click */
+#stock-table tbody tr.copy-row:active {
+  transform: scale(0.998);
+}
+
+/* Accesible al navegar con teclado */
+#stock-table tbody tr.copy-row:focus-visible {
+  outline: 2px solid var(--accent_selected);
+  outline-offset: -2px;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--accent_selected);
+}
+
+/* Destello corto cuando se copia (usa tus colores) */
+#stock-table tbody tr.copy-row.copy-flash {
+  animation: copyFlash 550ms ease-out;
+}
+
+@keyframes copyFlash {
+  0% {
+    background-color: var(--secondary);
+    box-shadow: inset 0 0 0 2px var(--accent_selected);
+  }
+  60% {
+    background-color: var(--secondary);
+    box-shadow: inset 0 0 0 1px var(--accent_selected);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* El botón ⚓ mantiene su puntero y no “ensucia” el hover de copia */
+#stock-table .anchor-btn {
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+/* Respeta usuarios con menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  #stock-table tbody tr.copy-row {
+    transition: background-color 0.1s linear;
+  }
+  #stock-table tbody tr.copy-row.copy-flash {
+    animation: none;
+    background-color: var(--secondary);
+  }
+}
+.usd-card {
+  border: 1px solid var(--card, #2b2b2b);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--background, #111);
+  color: var(--text, #eee);
+  max-width: 520px;
+}
+.usd-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.usd-card__title {
+  font-weight: 700;
+}
+.usd-card__updated {
+  opacity: 0.7;
+}
+.usd-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.usd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.usd-label {
+  opacity: 0.7;
+  font-size: 0.85rem;
+}
+.usd-value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.usd-extra {
+  margin-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  padding-top: 10px;
+}
+.usd-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 2px;
+  font-size: 0.85rem;
+}
